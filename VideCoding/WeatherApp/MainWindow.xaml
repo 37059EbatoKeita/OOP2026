@@ -1,0 +1,72 @@
+﻿<Window x:Class="WeatherApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="天気予報アプリ"
+        Height="300"
+        Width="400">
+
+    <Grid>
+        <StackPanel HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+
+            <TextBlock Text="東京の現在天気"
+               FontSize="24"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,0,0,20"/>
+
+            <TextBlock x:Name="TemperatureText"
+               Text="気温"
+               FontSize="18"
+               Margin="0,5"/>
+
+            <TextBlock x:Name="WeatherText"
+               Text="天気"
+               FontSize="18"
+               Margin="0,5"/>
+
+            <TextBlock x:Name="HumidityText"
+               Text="湿度"
+               FontSize="18"
+               Margin="0,5"/>
+
+            <TextBlock x:Name="WindSpeedText"
+               Text="風速"
+               FontSize="18"
+               Margin="0,5"/>
+
+            <TextBlock x:Name="ForecastText"
+               FontSize="18"
+               Margin="0,20,0,0"
+               Text="予報"/>
+        </StackPanel>
+        <DataGrid x:Name="ForecastGrid"
+          AutoGenerateColumns="False"
+          Height="220"
+          Width="500"
+          Margin="0,20,0,0">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn
+            Header="日付"
+            Binding="{Binding Date}" />
+
+                <DataGridTextColumn
+            Header="最高気温"
+            Binding="{Binding MaxTemperature}" />
+
+                <DataGridTextColumn
+            Header="最低気温"
+            Binding="{Binding MinTemperature}" />
+
+                <DataGridTextColumn
+            Header="降水確率"
+            Binding="{Binding PrecipitationProbability}" />
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+    </Grid>
+
+</Window>
