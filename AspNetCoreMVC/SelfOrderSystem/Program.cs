@@ -77,4 +77,4 @@ app.MapHub<StaffOrdersHub>("/staffOrdersHub");
 
 //初回だけスタッフアカウントを登録
 await StaffAccountSeeder.InitializeAsync(app.Services);
-app.Run();
+app.Run(); 
